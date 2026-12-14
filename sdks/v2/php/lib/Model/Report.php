@@ -59,6 +59,7 @@ class Report implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'id' => 'string',
         'name' => 'string',
+        'description' => 'string',
         'updated_time' => 'string',
         'created_time' => 'string',
         'user_ids' => 'string[]'
@@ -74,6 +75,7 @@ class Report implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'id' => null,
         'name' => null,
+        'description' => null,
         'updated_time' => null,
         'created_time' => null,
         'user_ids' => null
@@ -87,6 +89,7 @@ class Report implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'id' => false,
         'name' => false,
+        'description' => false,
         'updated_time' => false,
         'created_time' => false,
         'user_ids' => false
@@ -180,6 +183,7 @@ class Report implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'id' => 'id',
         'name' => 'name',
+        'description' => 'description',
         'updated_time' => 'updated_time',
         'created_time' => 'created_time',
         'user_ids' => 'user_ids'
@@ -193,6 +197,7 @@ class Report implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'id' => 'setId',
         'name' => 'setName',
+        'description' => 'setDescription',
         'updated_time' => 'setUpdatedTime',
         'created_time' => 'setCreatedTime',
         'user_ids' => 'setUserIds'
@@ -206,6 +211,7 @@ class Report implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'id' => 'getId',
         'name' => 'getName',
+        'description' => 'getDescription',
         'updated_time' => 'getUpdatedTime',
         'created_time' => 'getCreatedTime',
         'user_ids' => 'getUserIds'
@@ -270,6 +276,7 @@ class Report implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('updated_time', $data ?? [], null);
         $this->setIfExists('created_time', $data ?? [], null);
         $this->setIfExists('user_ids', $data ?? [], null);
@@ -301,6 +308,10 @@ class Report implements ModelInterface, ArrayAccess, \JsonSerializable
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['description']) && (mb_strlen($this->container['description']) > 255)) {
+            $invalidProperties[] = "invalid value for 'description', the character length must be smaller than or equal to 255.";
+        }
 
         return $invalidProperties;
     }
@@ -367,6 +378,37 @@ class Report implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable name cannot be null');
         }
         $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets description
+     *
+     * @return string|null
+     */
+    public function getDescription()
+    {
+        return $this->container['description'];
+    }
+
+    /**
+     * Sets description
+     *
+     * @param string|null $description What the report is for, as described by the user.
+     *
+     * @return self
+     */
+    public function setDescription($description)
+    {
+        if (is_null($description)) {
+            throw new \InvalidArgumentException('non-nullable description cannot be null');
+        }
+        if ((mb_strlen($description) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $description when calling Report., must be smaller than or equal to 255.');
+        }
+
+        $this->container['description'] = $description;
 
         return $this;
     }

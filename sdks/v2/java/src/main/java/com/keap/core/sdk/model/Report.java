@@ -37,6 +37,7 @@ import jakarta.validation.Valid;
 @JsonPropertyOrder({
   Report.JSON_PROPERTY_ID,
   Report.JSON_PROPERTY_NAME,
+  Report.JSON_PROPERTY_DESCRIPTION,
   Report.JSON_PROPERTY_UPDATED_TIME,
   Report.JSON_PROPERTY_CREATED_TIME,
   Report.JSON_PROPERTY_USER_IDS
@@ -50,6 +51,9 @@ public class Report implements Serializable {
 
   public static final String JSON_PROPERTY_NAME = "name";
   @jakarta.annotation.Nullable  private String name;
+
+  public static final String JSON_PROPERTY_DESCRIPTION = "description";
+  @jakarta.annotation.Nullable  private String description;
 
   public static final String JSON_PROPERTY_UPDATED_TIME = "updated_time";
   @jakarta.annotation.Nullable  private String updatedTime;
@@ -108,6 +112,30 @@ public class Report implements Serializable {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setName(@jakarta.annotation.Nullable String name) {
     this.name = name;
+  }
+
+
+  public Report description(@jakarta.annotation.Nullable String description) {
+    this.description = description;
+    return this;
+  }
+
+  /**
+   * What the report is for, as described by the user.
+   * @return description
+   */
+  @jakarta.annotation.Nullable @Size(max=255)  @Schema(example = "Contacts whose email addresses look mistyped. Check every Monday before the newsletter goes out.", requiredMode = Schema.RequiredMode.NOT_REQUIRED, description = "What the report is for, as described by the user.")
+  @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getDescription() {
+    return description;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setDescription(@jakarta.annotation.Nullable String description) {
+    this.description = description;
   }
 
 
@@ -204,6 +232,7 @@ public class Report implements Serializable {
     Report report = (Report) o;
     return Objects.equals(this.id, report.id) &&
         Objects.equals(this.name, report.name) &&
+        Objects.equals(this.description, report.description) &&
         Objects.equals(this.updatedTime, report.updatedTime) &&
         Objects.equals(this.createdTime, report.createdTime) &&
         Objects.equals(this.userIds, report.userIds);
@@ -211,7 +240,7 @@ public class Report implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, updatedTime, createdTime, userIds);
+    return Objects.hash(id, name, description, updatedTime, createdTime, userIds);
   }
 
   @Override
@@ -220,6 +249,7 @@ public class Report implements Serializable {
     sb.append("class Report {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    updatedTime: ").append(toIndentedString(updatedTime)).append("\n");
     sb.append("    createdTime: ").append(toIndentedString(createdTime)).append("\n");
     sb.append("    userIds: ").append(toIndentedString(userIds)).append("\n");
@@ -256,6 +286,10 @@ public class Report implements Serializable {
         }
             public Report.Builder name(String name) {
               this.instance.name = name;
+          return this;
+        }
+            public Report.Builder description(String description) {
+              this.instance.description = description;
           return this;
         }
             public Report.Builder updatedTime(String updatedTime) {
@@ -306,6 +340,7 @@ public class Report implements Serializable {
         return new Report.Builder()
           .id(getId())
           .name(getName())
+          .description(getDescription())
           .updatedTime(getUpdatedTime())
           .createdTime(getCreatedTime())
           .userIds(getUserIds());

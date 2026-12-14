@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,11 +29,12 @@ class Report(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="The unique identifier of the report (Saved Search)")
     name: Optional[StrictStr] = Field(default=None, description="The name of the report")
+    description: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="What the report is for, as described by the user.")
     updated_time: Optional[StrictStr] = Field(default=None, description="The last update timestamp")
     created_time: Optional[StrictStr] = Field(default=None, description="The creation timestamp")
     user_ids: Optional[List[StrictStr]] = Field(default=None, description="A list of Users who have access to this Saved Search, or ALL_USERS if visible to all")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "name", "updated_time", "created_time", "user_ids"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "updated_time", "created_time", "user_ids"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -94,6 +96,7 @@ class Report(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "name": obj.get("name"),
+            "description": obj.get("description"),
             "updated_time": obj.get("updated_time"),
             "created_time": obj.get("created_time"),
             "user_ids": obj.get("user_ids")

@@ -37,13 +37,15 @@ namespace Keap.Core.V2.Model
         /// </summary>
         /// <param name="id">The unique identifier of the report (Saved Search).</param>
         /// <param name="name">The name of the report.</param>
+        /// <param name="description">What the report is for, as described by the user..</param>
         /// <param name="updatedTime">The last update timestamp.</param>
         /// <param name="createdTime">The creation timestamp.</param>
         /// <param name="userIds">A list of Users who have access to this Saved Search, or ALL_USERS if visible to all.</param>
-        public Report(string id = default, string name = default, string updatedTime = default, string createdTime = default, List<string> userIds = default)
+        public Report(string id = default, string name = default, string description = default, string updatedTime = default, string createdTime = default, List<string> userIds = default)
         {
             this.Id = id;
             this.Name = name;
+            this.Description = description;
             this.UpdatedTime = updatedTime;
             this.CreatedTime = createdTime;
             this.UserIds = userIds;
@@ -68,6 +70,16 @@ namespace Keap.Core.V2.Model
         */
         [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
+
+        /// <summary>
+        /// What the report is for, as described by the user.
+        /// </summary>
+        /// <value>What the report is for, as described by the user.</value>
+        /*
+        <example>Contacts whose email addresses look mistyped. Check every Monday before the newsletter goes out.</example>
+        */
+        [DataMember(Name = "description", EmitDefaultValue = false)]
+        public string Description { get; set; }
 
         /// <summary>
         /// The last update timestamp
@@ -109,6 +121,7 @@ namespace Keap.Core.V2.Model
             sb.Append("class Report {\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  UpdatedTime: ").Append(UpdatedTime).Append("\n");
             sb.Append("  CreatedTime: ").Append(CreatedTime).Append("\n");
             sb.Append("  UserIds: ").Append(UserIds).Append("\n");
@@ -132,6 +145,12 @@ namespace Keap.Core.V2.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Description (string) maxLength
+            if (this.Description != null && this.Description.Length > 255)
+            {
+                yield return new ValidationResult("Invalid value for Description, length must be less than 255.", new [] { "Description" });
+            }
+
             yield break;
         }    }
 

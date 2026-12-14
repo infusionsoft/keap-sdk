@@ -42060,6 +42060,12 @@ components:
           type: string
           description: The name of the report
           example: Monthly Sales Report
+        description:
+          type: string
+          description: What the report is for, as described by the user.
+          example: Contacts whose email addresses look mistyped. Check every Monday
+            before the newsletter goes out.
+          maxLength: 255
         updated_time:
           type: string
           description: The last update timestamp

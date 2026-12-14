@@ -52,6 +52,9 @@ class Report {
             if (data.hasOwnProperty('name')) {
                 obj['name'] = ApiClient.convertToType(data['name'], 'String');
             }
+            if (data.hasOwnProperty('description')) {
+                obj['description'] = ApiClient.convertToType(data['description'], 'String');
+            }
             if (data.hasOwnProperty('updated_time')) {
                 obj['updated_time'] = ApiClient.convertToType(data['updated_time'], 'String');
             }
@@ -78,6 +81,10 @@ class Report {
         // ensure the json data is a string
         if (data['name'] && !(typeof data['name'] === 'string' || data['name'] instanceof String)) {
             throw new Error("Expected the field `name` to be a primitive type in the JSON string but got " + data['name']);
+        }
+        // ensure the json data is a string
+        if (data['description'] && !(typeof data['description'] === 'string' || data['description'] instanceof String)) {
+            throw new Error("Expected the field `description` to be a primitive type in the JSON string but got " + data['description']);
         }
         // ensure the json data is a string
         if (data['updated_time'] && !(typeof data['updated_time'] === 'string' || data['updated_time'] instanceof String)) {
@@ -111,6 +118,12 @@ Report.prototype['id'] = undefined;
  * @member {String} name
  */
 Report.prototype['name'] = undefined;
+
+/**
+ * What the report is for, as described by the user.
+ * @member {String} description
+ */
+Report.prototype['description'] = undefined;
 
 /**
  * The last update timestamp

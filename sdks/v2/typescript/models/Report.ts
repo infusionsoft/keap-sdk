@@ -22,6 +22,10 @@ export class Report {
     */
     'name'?: string;
     /**
+    * What the report is for, as described by the user.
+    */
+    'description'?: string;
+    /**
     * The last update timestamp
     */
     'updatedTime'?: string;
@@ -48,6 +52,12 @@ export class Report {
         {
             "name": "name",
             "baseName": "name",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "description",
+            "baseName": "description",
             "type": "string",
             "format": ""
         },
